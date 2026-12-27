@@ -1,21 +1,22 @@
 import pygame
 from ball import Ball
+from paddle import Player
+from game_utils import WIDTH, HEIGHT, WHITE, BLACK
+
 class Pong():
-    WIDTH = 1280
-    HEIGHT = 720
-    BLACK = (0,0,0)
-    WHITE = (255, 255, 255)
-    PADDLE_WIDTH = 20
-    PADDLE_HEIGHT = HEIGHT//5
+    
+    
     def __init__(self):
         self.WIN =  pygame.display.set_mode((Pong.WIDTH, Pong.HEIGHT))
         self.run = True
         self.CLOCK = pygame.time.Clock()
-        self.ball = Ball(Pong.WIDTH//2, Pong.HEIGHT//2, Pong.WIDTH, Pong.HEIGHT)
+        self.ball = Ball(WIDTH//2, HEIGHT//2, WIDTH,HEIGHT)
+        self.player1 = Player(10 + Player.P_WIDTH, HEIGHT//2, Player.P_WIDTH, Player.P_HEIGHT)
 
     def draw(self):
-        self.WIN.fill(Pong.BLACK)    
-        self.ball.draw(Pong.WHITE, self.WIN)
+        self.WIN.fill(BLACK)    
+        self.ball.draw(WHITE, self.WIN)
+        self.player1.draw(WHITE, self.WIN)
         pygame.display.update()
 
     def run_game(self):
