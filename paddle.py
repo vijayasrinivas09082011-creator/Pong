@@ -1,23 +1,21 @@
 import pygame
-from main import HEIGHT
+from game_utils import *
+
 
 
 
 class Player:
-    P_WIDTH = 20
-    P_HEIGHT = HEIGHT//5
-    def __init__(self, x, y, ScreenWidth, ScreenHeight):
+
+    def __init__(self, x, y):
         self._x = x
         self._y = y
-        self._hitbox = pygame.rect(x,y, Player.P_HEIGHT, Player.P_WIDTH)
+        self._hitbox = pygame.Rect(x,y, P_WIDTH, P_HEIGHT)
         self._vel = 10
         self._lives = 11
-        self._sw = ScreenWidth
-        self._sh = ScreenHeight
         self._loc = [self.x, self.y]
 
-    def draw(self, color, win):
-        pygame.draw.rect(win, color, self.hitbox)
+    def draw(self, win):
+        pygame.draw.rect(win, WHITE, self.hitbox)
 
 
     @property
@@ -30,7 +28,7 @@ class Player:
 
     @y.setter
     def y(self, val):
-        if val >= 0 and val + Player.P_HEIGHT <= self.sh:
+        if val >= 0 and val + P_HEIGHT <= HEIGHT:
             self.y = val
             self.hitbox.y = val
             self._loc[1] = val
@@ -50,12 +48,3 @@ class Player:
     @property
     def lives(self):
         return self._lives
-
-    @property
-    def sw(self):
-        return self._sw
-
-    @property
-    def sh(self):
-        return self._sh
-    

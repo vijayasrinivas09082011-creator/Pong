@@ -1,23 +1,28 @@
 import pygame
-from game_utils import WIDTH, HEIGHT, WHITE, BLACK
+from game_utils import *
 
 
 class Ball:
-    def __init__(self, x, y,):
+    def __init__(self, x, y, radius=20):
         self._x = x
         self._y = y
         self._loc = [x, y]
-        self._hitbox = pygame.Rect(x, y, self.r * 2, self.r * 2)
         self._vel = 1
+        self.radius = radius
+        self._hitbox = pygame.Rect(x, y, radius * 2, radius * 2)
         self._x_speed = self.vel
         self._y_speed = self.vel
 
-    def draw(self, color, win):
-        pygame.draw.circle(surface=win, color=color, center=self.loc, radius=self.r)
+    def draw(self, win):
+        pygame.draw.circle(surface=win, color=WHITE, center=self.loc, radius=self.radius)
 
     @property
-    def r(self):
-        return self.r
+    def radius(self):
+        return self._radius
+
+    @radius.setter
+    def radius(self, r):
+        self._radius = r
 
     @property
     def x(self):
@@ -26,6 +31,20 @@ class Ball:
     @property
     def y(self):
         return self._y
+
+    @x.setter
+    def x(self, val):
+        if val >= 0 and self.radius * 2 + val <= WIDTH:
+            self._x = val
+            self.hitbox.x = val
+            self._loc[0] = val
+
+    @y.setter
+    def y(self, val):
+        if val >= 0 and self.radius * 2 + val <= HEIGHT:
+            self._y = val
+            self.hitbox.y = val
+            self._loc[1] = val
 
     @property
     def loc(self):
