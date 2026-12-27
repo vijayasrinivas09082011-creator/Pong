@@ -1,7 +1,7 @@
 import pygame
 from ball import Ball
 from paddle import Player
-from game_utils import *
+from game_utils import WIDTH, HEIGHT, BLACK, P_WIDTH, P_HEIGHT
 
 
 class Pong():
@@ -22,6 +22,14 @@ class Pong():
         self.p2.draw(self.WIN)
         pygame.display.update()
 
+    def check_movement(self):
+        keys = pygame.key.get_pressed()
+        self.p1.move(keys, up_key=pygame.K_w, down_key=pygame.K_s)
+        self.p2.move(keys,up_key=pygame.K_UP, down_key=pygame.K_DOWN)
+
+
+
+
     def run_game(self):
         while self.run:
             for event in pygame.event.get():
@@ -29,6 +37,7 @@ class Pong():
                     self.run = False
                     break
             if self.run:
+                self.check_movement()
                 self.draw()
                 self.CLOCK.tick(60)
         

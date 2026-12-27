@@ -1,5 +1,5 @@
 import pygame
-from game_utils import *
+from game_utils import HEIGHT, WHITE, P_WIDTH, P_HEIGHT
 
 
 
@@ -17,6 +17,12 @@ class Player:
     def draw(self, win):
         pygame.draw.rect(win, WHITE, self.hitbox)
 
+    def move(self, keys, up_key, down_key,):
+        if keys[up_key]:
+            self.y -= self.vel
+        if keys[down_key]:
+            self.y += self.vel
+
 
     @property
     def x(self):
@@ -28,8 +34,8 @@ class Player:
 
     @y.setter
     def y(self, val):
-        if val >= 0 and val + P_HEIGHT <= HEIGHT:
-            self.y = val
+        if val >= 5 and val + P_HEIGHT + 5 <= HEIGHT: # a little padding so it doesn't go all the way to the edge
+            self._y = val
             self.hitbox.y = val
             self._loc[1] = val
 

@@ -1,5 +1,5 @@
 import pygame
-from game_utils import *
+from game_utils import WIDTH, HEIGHT, WHITE
 
 
 class Ball:
