@@ -1,5 +1,5 @@
 import pygame
-from game_utils import WIDTH, HEIGHT, WHITE
+from game_utils import vars
 
 
 class Ball:
@@ -14,8 +14,8 @@ class Ball:
         self._y_speed = self.vel
 
     def draw(self, win):
-        pygame.draw.circle(surface=win, color=WHITE, center=self.loc, radius=self.radius)
-
+        pygame.draw.circle(surface=win, color=vars["WHITE"], center=self.loc, radius=self.radius)
+    
     @property
     def radius(self):
         return self._radius
@@ -34,14 +34,14 @@ class Ball:
 
     @x.setter
     def x(self, val):
-        if val >= 0 and self.radius * 2 + val <= WIDTH:
+        if val >= 0 and self.radius * 2 + val <= vars["WIDTH"]:
             self._x = val
             self.hitbox.x = val
             self._loc[0] = val
 
     @y.setter
     def y(self, val):
-        if val >= 0 and self.radius * 2 + val <= HEIGHT:
+        if val >= 0 and self.radius * 2 + val <= vars["HEIGHT"]:
             self._y = val
             self.hitbox.y = val
             self._loc[1] = val

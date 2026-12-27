@@ -1,7 +1,7 @@
 import pygame
 from ball import Ball
 from paddle import Player
-from game_utils import WIDTH, HEIGHT, BLACK, P_WIDTH, P_HEIGHT
+from game_utils import vars
 pygame.font.init()
 
 
@@ -9,16 +9,16 @@ class Pong():
     
     
     def __init__(self):
-        self.WIN =  pygame.display.set_mode((WIDTH, HEIGHT)) # type: ignore
+        self.WIN =  pygame.display.set_mode((vars["WIDTH"], vars["HEIGHT"]))
         self.run = True
         self.CLOCK = pygame.time.Clock()
-        self.ball = Ball(WIDTH//2, HEIGHT//2) # type: ignore
-        self.p1 = Player(P_WIDTH, HEIGHT//2 - P_HEIGHT//2)
-        self.p2 = Player(WIDTH - 2 * P_WIDTH, HEIGHT//2 - P_HEIGHT//2)
+        self.ball = Ball(vars["WIDTH"]//2, vars["HEIGHT"]//2)
+        self.p1 = Player(vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
+        self.p2 = Player(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
         self.font = pygame.font.SysFont("comicsans", 50)
 
     def draw(self):
-        self.WIN.fill(BLACK)     # type: ignore
+        self.WIN.fill(vars["BLACK"])  
         self.ball.draw(self.WIN)
         self.p1.draw(self.WIN)
         self.p2.draw(self.WIN)
@@ -31,7 +31,7 @@ class Pong():
 
         self.WIN.blit(p1Text, (10,10))
         self.WIN.blit(p2Text, 
-            (WIDTH - 10 - p2Text.get_width(), 10)
+            (vars["WIDTH"] - 10 - p2Text.get_width(), 10)
         )
 
 

@@ -1,6 +1,18 @@
+
+
+
 WIDTH = 1280
 HEIGHT = 720
 BLACK = (0,0,0)
 WHITE = (255, 255, 255)
 P_WIDTH = 20
-P_HEIGHT = HEIGHT/4
+P_HEIGHT = HEIGHT//4
+
+vars = {
+    "WIDTH" : WIDTH,
+    "HEIGHT" : HEIGHT,
+    "BLACK" : BLACK,
+    "WHITE" : WHITE,
+    "P_WIDTH": P_WIDTH,
+    "P_HEIGHT" : P_HEIGHT
+}
