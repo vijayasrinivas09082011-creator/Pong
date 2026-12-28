@@ -1,0 +1,17 @@
+from paddle import Player
+from game_utils import vars
+import random
+
+class Bot(Player):
+    def __init__(self, x, y):
+        super().__init__(x,y, True)
+
+    def move(self, ball):
+        chance = random.random() > 0.7
+        if chance:
+            if  self.y - vars["P_WIDTH"] < ball.y < self.y:
+                pass
+            elif ball.y > self.y:
+                self.y += self.vel
+            elif ball.y < self.y:
+                self.y -= self.vel

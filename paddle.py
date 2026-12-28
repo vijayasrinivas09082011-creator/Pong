@@ -4,19 +4,19 @@ from ball import Ball
 
 
 class Player:
-
-    def __init__(self, x, y):
+    def __init__(self, x, y, isBot = False):
         self._x = x
         self._y = y
+        self.isBot = isBot
         self._hitbox = pygame.Rect(x,y, vars["P_WIDTH"],  vars["P_HEIGHT"])
-        self._vel = 10
+        self._vel = 12
         self._lives = 11
         self._loc = [self.x, self.y]
 
     def draw(self, win):
         pygame.draw.rect(win, vars["WHITE"], self.hitbox)
 
-    def move(self, keys, up_key, down_key,):
+    def move(self, keys, up_key, down_key):
         if keys[up_key]:
             self.y -= self.vel
         if keys[down_key]:

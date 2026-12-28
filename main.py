@@ -2,6 +2,7 @@ import pygame
 from ball import Ball
 from paddle import Player
 from game_utils import vars
+from bot import Bot
 import asyncio
 pygame.font.init()
 
@@ -16,7 +17,7 @@ class Pong():
         self.CLOCK = pygame.time.Clock()
         self.ball = Ball(vars["WIDTH"]//2, vars["HEIGHT"]//2)
         self.p1 = Player(vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
-        self.p2 = Player(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
+        self.p2 = Bot(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
         self.font = pygame.font.SysFont(None, 100)
 
     def draw(self):
@@ -40,7 +41,10 @@ class Pong():
     def check_movement(self):
         keys = pygame.key.get_pressed()
         self.p1.move(keys, up_key=pygame.K_w, down_key=pygame.K_s)
-        self.p2.move(keys,up_key=pygame.K_UP, down_key=pygame.K_DOWN)
+        if self.p2.isBot:
+            self.p2.move(self.ball)
+        else:
+            self.p2.move(keys,up_key=pygame.K_UP, down_key=pygame.K_DOWN)
         self.ball.move()
         self.handle_collisions()
 
