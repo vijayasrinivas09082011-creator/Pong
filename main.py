@@ -2,6 +2,7 @@ import pygame
 from ball import Ball
 from paddle import Player
 from game_utils import vars
+import asyncio
 pygame.font.init()
 
 
@@ -9,13 +10,14 @@ class Pong():
     
     
     def __init__(self):
+        pygame.init()
         self.WIN =  pygame.display.set_mode((vars["WIDTH"], vars["HEIGHT"]))
         self.run = True
         self.CLOCK = pygame.time.Clock()
         self.ball = Ball(vars["WIDTH"]//2, vars["HEIGHT"]//2)
         self.p1 = Player(vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
         self.p2 = Player(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
-        self.font = pygame.font.SysFont("comicsans", 50)
+        self.font = pygame.font.SysFont(None, 100)
 
     def draw(self):
         self.WIN.fill(vars["BLACK"])  
@@ -52,10 +54,7 @@ class Pong():
             self.p2.lives -= 1
             self.ball.reset_ball()
             
-
-
-
-    def run_game(self):
+    async def run_game(self):
         while self.run:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -65,12 +64,9 @@ class Pong():
                 self.check_movement()
                 self.draw()
                 self.CLOCK.tick(60)
+                await asyncio.sleep(0)
         
 
-
-
-
 if __name__ == "__main__":
-    pygame.init()
     game = Pong()
-    game.run_game()
+    asyncio.run(game.run_game())
