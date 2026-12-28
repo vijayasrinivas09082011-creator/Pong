@@ -39,6 +39,7 @@ class Pong():
         keys = pygame.key.get_pressed()
         self.p1.move(keys, up_key=pygame.K_w, down_key=pygame.K_s)
         self.p2.move(keys,up_key=pygame.K_UP, down_key=pygame.K_DOWN)
+        self.ball.move()
 
 
 

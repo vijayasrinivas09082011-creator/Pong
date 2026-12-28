@@ -7,7 +7,7 @@ class Ball:
         self._x = x
         self._y = y
         self._loc = [x, y]
-        self._vel = 1
+        self._vel = 10
         self.radius = radius
         self._hitbox = pygame.Rect(x, y, radius * 2, radius * 2)
         self._x_speed = self.vel
@@ -15,7 +15,11 @@ class Ball:
 
     def draw(self, win):
         pygame.draw.circle(surface=win, color=vars["WHITE"], center=self.loc, radius=self.radius)
-    
+
+    def move(self):
+        self.x = self.x + self.x_speed
+        self.y = self.y + self.y_speed
+
     @property
     def radius(self):
         return self._radius
@@ -45,7 +49,8 @@ class Ball:
             self._y = val
             self.hitbox.y = val
             self._loc[1] = val
-
+            return 
+        self.y_speed *= -1
     @property
     def loc(self):
         return tuple(self._loc)
@@ -63,8 +68,16 @@ class Ball:
     def x_speed(self):
         return self._x_speed
 
+    @x_speed.setter
+    def x_speed(self, val):
+        self._x_speed = val
+
     @property
     def y_speed(self):
         return self._y_speed
+
+    @y_speed.setter
+    def y_speed(self, val):
+        self._y_speed = val
 
 
