@@ -24,20 +24,25 @@ class Player:
 
     def hit(self, ball : Ball):
         didCollide = self.hitbox.colliderect(ball.hitbox)
-
         if didCollide:
             if self.x < vars["WIDTH"]//2: # paddle 1
-                ball.x = self.x + vars["P_WIDTH"] + ball.r
+                ball.x = self.hitbox.centerx + vars["P_WIDTH"]/2 + ball.r
             else: # paddle 2
-                ball.x = self.x - ball.r
+                ball.x = self.hitbox.centerx - vars["P_WIDTH"]/2 - ball.r
             ball.x_speed *= -1
-            distanceFromCenter = abs(ball.y - self.hitbox.centery)
-            ball.y_speed *= 1 + (distanceFromCenter)/(vars["P_HEIGHT"]//2) 
-            if ball.y_speed < 0:
-                ball.y_speed = max(ball.y_speed, -ball.max_speed)
-            else:
-                ball.y_speed = min(ball.y_speed, ball.max_speed )
-            ball.x += ball.x_speed
+            ball.move()
+            
+           
+            self.position_based_y_speed(ball)
+
+    def position_based_y_speed(self, ball):
+        distanceFromCenter = abs(ball.y - self.hitbox.centery)
+        ball.y_speed *= 1 + (distanceFromCenter)/(vars["P_HEIGHT"]//2) 
+        if ball.y_speed < 0:
+            ball.y_speed = max(ball.y_speed, -ball.max_speed)
+        else:
+            ball.y_speed = min(ball.y_speed, ball.max_speed )
+        
 
     @property
     def x(self):

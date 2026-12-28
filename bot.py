@@ -8,8 +8,10 @@ class Bot(Player):
 
     def move(self, ball):
         chance = random.random() > 0.7
+        if ball.x == vars["WIDTH"]//2 and ball.y== vars["HEIGHT"]:
+            self.y = ball.y
         if chance:
-            if  self.y - vars["P_WIDTH"] < ball.y < self.y:
+            if self.y - vars["P_WIDTH"] < ball.y < self.y:
                 pass
             elif ball.y > self.y:
                 self.y += self.vel

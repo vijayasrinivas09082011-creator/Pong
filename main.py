@@ -17,7 +17,7 @@ class Pong():
         self.CLOCK = pygame.time.Clock()
         self.ball = Ball(vars["WIDTH"]//2, vars["HEIGHT"]//2)
         self.p1 = Player(vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
-        self.p2 = Bot(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
+        self.p2 = Player(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
         self.font = pygame.font.SysFont(None, 100)
 
     def draw(self):
@@ -39,22 +39,22 @@ class Pong():
 
 
     def check_movement(self):
+        self.ball.move()
+        self.handle_out_of_bounds()
         keys = pygame.key.get_pressed()
         self.p1.move(keys, up_key=pygame.K_w, down_key=pygame.K_s)
         if self.p2.isBot:
             self.p2.move(self.ball)
         else:
             self.p2.move(keys,up_key=pygame.K_UP, down_key=pygame.K_DOWN)
-        self.ball.move()
-        self.handle_collisions()
-
-    def handle_collisions(self):
         self.p1.hit(self.ball)
         self.p2.hit(self.ball)
-        if self.ball.x <= 0:
+
+    def handle_out_of_bounds(self):
+        if self.ball.hitbox.centerx - self.ball.radius <= 0:
             self.p1.lives -= 1
             self.ball.reset_ball()
-        if self.ball.radius * 2 + self.ball.x >= vars["WIDTH"]:
+        if self.ball.hitbox.centerx + self.ball.radius >= vars["WIDTH"]:
             self.p2.lives -= 1
             self.ball.reset_ball()
             
