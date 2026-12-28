@@ -1,6 +1,6 @@
 import pygame
 from game_utils import vars
-
+from ball import Ball
 
 
 
@@ -22,6 +22,15 @@ class Player:
             self.y -= self.vel
         if keys[down_key]:
             self.y += self.vel
+
+    def hit(self, ball : Ball):
+        didCollide = self.hitbox.colliderect(ball.hitbox)
+        if didCollide:
+            if self.x < vars["WIDTH"]//2:
+                ball.x = self.x + vars["P_WIDTH"] + ball.r
+            else:
+                ball.x = self.x - ball.r
+            ball.x_speed *= -1
 
 
     @property

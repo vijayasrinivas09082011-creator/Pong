@@ -1,6 +1,6 @@
 import pygame
 from game_utils import vars
-
+import random
 
 class Ball:
     def __init__(self, x, y, radius=20):
@@ -8,10 +8,10 @@ class Ball:
         self._y = y
         self._loc = [x, y]
         self._vel = 10
-        self.radius = radius
-        self._hitbox = pygame.Rect(x, y, radius * 2, radius * 2)
-        self._x_speed = self.vel
-        self._y_speed = self.vel
+        self._r = radius
+        self._hitbox = pygame.Rect(x, y, self.r * 2, self.r * 2)
+        self._x_speed = random.choice([-self.vel, self.vel])
+        self._y_speed = random.choice([-self.vel, self.vel])
 
     def draw(self, win):
         pygame.draw.circle(surface=win, color=vars["WHITE"], center=self.loc, radius=self.radius)
@@ -21,12 +21,12 @@ class Ball:
         self.y = self.y + self.y_speed
 
     @property
-    def radius(self):
-        return self._radius
+    def r(self):
+        return self._r
 
-    @radius.setter
+    @r.setter
     def radius(self, r):
-        self._radius = r
+        self._r = r
 
     @property
     def x(self):

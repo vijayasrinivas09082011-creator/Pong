@@ -40,7 +40,11 @@ class Pong():
         self.p1.move(keys, up_key=pygame.K_w, down_key=pygame.K_s)
         self.p2.move(keys,up_key=pygame.K_UP, down_key=pygame.K_DOWN)
         self.ball.move()
+        self.handle_collisions()
 
+    def handle_collisions(self):
+        self.p1.hit(self.ball)
+        self.p2.hit(self.ball)
 
 
 
