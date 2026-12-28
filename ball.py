@@ -9,6 +9,7 @@ class Ball:
         self._loc = [x, y]
         self._vel = 10
         self._r = radius
+        self.max_speed = 18
         self._hitbox = pygame.Rect(x, y, self.r * 2, self.r * 2)
         self._x_speed = random.choice([-self.vel, self.vel])
         self._y_speed = random.choice([-self.vel, self.vel])
