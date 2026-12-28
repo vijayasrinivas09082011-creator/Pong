@@ -26,11 +26,12 @@ class Player:
     def hit(self, ball : Ball):
         didCollide = self.hitbox.colliderect(ball.hitbox)
         if didCollide:
-            if self.x < vars["WIDTH"]//2:
+            if self.x < vars["WIDTH"]//2: # paddle 1
                 ball.x = self.x + vars["P_WIDTH"] + ball.r
-            else:
+            else: # paddle 2
                 ball.x = self.x - ball.r
             ball.x_speed *= -1
+            ball.x += ball.x_speed
 
 
     @property
@@ -63,3 +64,8 @@ class Player:
     @property
     def lives(self):
         return self._lives
+
+    @lives.setter
+    def lives(self, l):
+        self._lives = l
+

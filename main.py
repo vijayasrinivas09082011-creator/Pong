@@ -45,6 +45,13 @@ class Pong():
     def handle_collisions(self):
         self.p1.hit(self.ball)
         self.p2.hit(self.ball)
+        if self.ball.x <= 0:
+            self.p1.lives -= 1
+            self.ball.reset_ball()
+        if self.ball.radius * 2 + self.ball.x >= vars["WIDTH"]:
+            self.p2.lives -= 1
+            self.ball.reset_ball()
+            
 
 
 

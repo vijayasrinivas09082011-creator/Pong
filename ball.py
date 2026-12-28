@@ -20,6 +20,12 @@ class Ball:
         self.x = self.x + self.x_speed
         self.y = self.y + self.y_speed
 
+    def reset_ball(self):
+        self.x = vars["WIDTH"]//2
+        self.y = vars["HEIGHT"]//2
+        self._x_speed = random.choice([-self.vel, self.vel])
+        self._y_speed = random.choice([-self.vel, self.vel])
+
     @property
     def r(self):
         return self._r
@@ -54,7 +60,6 @@ class Ball:
     @property
     def loc(self):
         return tuple(self._loc)
-
 
     @property
     def hitbox(self):
