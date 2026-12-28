@@ -7,6 +7,8 @@ BLACK = (0,0,0)
 WHITE = (255, 255, 255)
 P_WIDTH = 20
 P_HEIGHT = HEIGHT//4
+BLUE = "#2277CC"
+LIVES = 1
 
 vars = {
     "WIDTH" : WIDTH,
@@ -14,5 +16,7 @@ vars = {
     "BLACK" : BLACK,
     "WHITE" : WHITE,
     "P_WIDTH": P_WIDTH,
-    "P_HEIGHT" : P_HEIGHT
+    "P_HEIGHT" : P_HEIGHT,
+    "BLUE" : BLUE,
+    "LIVES": LIVES
 }

@@ -13,6 +13,7 @@ class Ball:
         self._hitbox = pygame.Rect(x, y, self.r * 2, self.r * 2)
         self._x_speed = random.choice([-self.vel, self.vel])
         self._y_speed = random.choice([-self.vel, self.vel])
+        self.is_out_of_bounds = False
 
     def draw(self, win):
         pygame.draw.circle(surface=win, color=vars["WHITE"], center=self.loc, radius=self.radius)
@@ -49,6 +50,9 @@ class Ball:
             self._x = val
             self.hitbox.x = val
             self._loc[0] = val
+            return 
+        self.is_out_of_bounds = True
+        
 
     @y.setter
     def y(self, val):

@@ -29,8 +29,8 @@ class Pong():
         pygame.display.update()
 
     def draw_life_count(self):
-        p1Text = self.font.render(f"{self.p1.lives}", 1, "#2277CC")
-        p2Text = self.font.render(f"{self.p2.lives}",1, "#2277CC")
+        p1Text = self.font.render(f"{self.p1.lives}", 1, vars["BLUE"])
+        p2Text = self.font.render(f"{self.p2.lives}",1, vars["BLUE"])
 
         self.WIN.blit(p1Text, (10,10))
         self.WIN.blit(p2Text, 
@@ -40,7 +40,9 @@ class Pong():
 
     def check_movement(self):
         self.ball.move()
-        self.handle_out_of_bounds()
+        if self.ball.is_out_of_bounds:
+            self.handle_out_of_bounds()
+            self.ball.is_out_of_bounds = False
         keys = pygame.key.get_pressed()
         self.p1.move(keys, up_key=pygame.K_w, down_key=pygame.K_s)
         if self.p2.isBot:
@@ -51,13 +53,32 @@ class Pong():
         self.p2.hit(self.ball)
 
     def handle_out_of_bounds(self):
-        if self.ball.hitbox.centerx - self.ball.radius <= 0:
+        if self.ball.hitbox.centerx < vars["WIDTH"]//2:# player 1
             self.p1.lives -= 1
             self.ball.reset_ball()
-        if self.ball.hitbox.centerx + self.ball.radius >= vars["WIDTH"]:
+        else: # player 2
             self.p2.lives -= 1
             self.ball.reset_ball()
-            
+        self.check_loser()
+
+    def check_loser(self):
+        if self.p1.lives == 0 or self.p2.lives == 0:
+            winner,loser = Player.get_lower_lives(self.p1, self.p2)
+            self.lose_screen(winner, loser)
+            self.run = False
+
+
+    def lose_screen(self, winner, loser):
+        text = self.font.render(f"{winner} won, {loser} lost", 1, vars["BLUE"])
+        print(f"{winner} won, {loser} lost")
+        self.WIN.blit(text,
+                    (vars["WIDTH"]//2  - text.get_width()//2,
+                     vars["HEIGHT"] //2 - text.get_height()//2
+                )
+            )
+        pygame.display.update()
+        pygame.time.delay(3000)
+        
     async def run_game(self):
         while self.run:
             for event in pygame.event.get():

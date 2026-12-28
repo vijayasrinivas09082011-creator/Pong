@@ -4,14 +4,18 @@ from ball import Ball
 
 
 class Player:
+    count = 0
     def __init__(self, x, y, isBot = False):
+        Player.count += 1
         self._x = x
         self._y = y
         self.isBot = isBot
         self._hitbox = pygame.Rect(x,y, vars["P_WIDTH"],  vars["P_HEIGHT"])
         self._vel = 12
-        self._lives = 11
+        self._lives = vars["LIVES"]
         self._loc = [self.x, self.y]
+        self.title = "Player" if not isBot else "Bot"
+        self.title += f" {Player.count}"
 
     def draw(self, win):
         pygame.draw.rect(win, vars["WHITE"], self.hitbox)
@@ -30,9 +34,11 @@ class Player:
             else: # paddle 2
                 ball.x = self.hitbox.centerx - vars["P_WIDTH"]/2 - ball.r
             ball.x_speed *= -1
+            if ball.x_speed < 0:
+                ball.x_speed = max(ball.x_speed - 0.5, -ball.max_speed)
+            else:
+                ball.x_speed = min(ball.x_speed + 0.5, ball.max_speed)
             ball.move()
-            
-           
             self.position_based_y_speed(ball)
 
     def position_based_y_speed(self, ball):
@@ -43,6 +49,14 @@ class Player:
         else:
             ball.y_speed = min(ball.y_speed, ball.max_speed )
         
+    @staticmethod
+    def get_lower_lives(p1 : Player, p2 : Player): # only used when one player has 0, so you don't need to check
+        if p1.lives > p2.lives: # player 2 wins
+            return p1.title, p2.title
+        else: # player 1 wins
+            return p2.title, p1.title
+
+
 
     @property
     def x(self):
