@@ -7,13 +7,13 @@ class Bot(Player):
         super().__init__(x,y, True)
 
     def move(self, ball):
-        chance = random.random() > 0.7
-        if ball.x == vars["WIDTH"]//2 and ball.y == vars["HEIGHT"]//2:
-            self.y = ball.y - vars["P_HEIGHT"]//2
-        if chance:
-            if abs(ball.y - self.hitbox.centery) < vars["P_WIDTH"]:
-                pass
-            elif ball.y > self.hitbox.centery:
-                self.y += self.vel
-            elif ball.y < self.hitbox.centery:
-                self.y -= self.vel
+            chance = random.random() > 0.5
+            if ball.x == vars["WIDTH"]//2 and ball.y== vars["HEIGHT"]:
+                self.y = ball.y
+            if chance:
+                if self.y - vars["P_WIDTH"] < ball.y < self.y:
+                    pass
+                elif ball.y < self.hitbox.centery:
+                    self.y -= self.vel
+                else:
+                    self.y += self.vel
