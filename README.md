@@ -1,5 +1,5 @@
 # Pong
-## This was built in pygame, you can play somebody else or a bot
+This was built in pygame, you can play somebody else or a bot
 ![Game Screenshot](gameplay)
 
 [web demo](https://vijayasrinivas09082011-creator.github.io/Pong/)
@@ -59,7 +59,7 @@ Pong/
 │   ├── play_player.png
 │   ├── question.png
 ``` 
-You don't need README.md or gameplay.png
+You don't need README.md, gameplay.png, or build
 7. run `python main.py`
 8. Have fun playing
 Or just play the web demo
