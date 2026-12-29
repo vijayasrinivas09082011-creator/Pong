@@ -37,7 +37,7 @@ go to this line in bot.py `chance = random.random() > 0.7` and increase the deci
 Making the collision was hard so it might be buggy
 
 # Development
-1. Make sure python is installed from the [python](python.org)
+1. Make sure python is installed from the website(python.org)
 2. Go to your terminal
 3. Go into the folder you want to open the project in(ex: Desktop)
 4. Run `git clone https://github.com/vijayasrinivas09082011-creator/Pong.git`
