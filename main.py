@@ -50,7 +50,7 @@ class Pong:
         )
 
     def start_countdown(self,):
-        for phrase in ("1","2", "3", "Start"):
+        for phrase in ("3","2", "1", "Start"):
             self.draw()
             text = self.font.render(phrase, 1,"WHITE")
             self.WIN.blit(
