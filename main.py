@@ -30,13 +30,14 @@ class Pong:
     def draw(self):
         if self.is_paused:
             self.draw_help_screen()
+            self.draw_pause_play_button()
         else:
             self.WIN.fill(vars["BLACK"])  
-            self.ball.draw(self.WIN)
+            self.draw_pause_play_button()
             self.p1.draw(self.WIN)
             self.p2.draw(self.WIN)
             self.draw_life_count()
-        self.draw_pause_play_button()
+            self.ball.draw(self.WIN)
         pygame.display.update()
 
     def draw_pause_play_button(self):
