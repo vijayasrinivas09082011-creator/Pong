@@ -18,7 +18,7 @@ class Player:
         self.title += f" {Player.count}"
 
     def draw(self, win):
-        pygame.draw.rect(win, vars["WHITE"], self.hitbox)
+        pygame.draw.rect(win, vars["WHITE"], self.hitbox, border_radius=10)
 
     def move(self, keys, up_key, down_key):
         if keys[up_key]:

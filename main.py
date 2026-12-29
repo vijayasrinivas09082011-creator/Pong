@@ -7,9 +7,7 @@ import asyncio
 pygame.font.init()
 
 
-class Pong():
-    
-    
+class Pong:
     def __init__(self):
         pygame.init()
         self.WIN =  pygame.display.set_mode((vars["WIDTH"], vars["HEIGHT"]))
@@ -19,6 +17,7 @@ class Pong():
         self.p1 = Player(vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
         self.p2 = Player(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
         self.font = pygame.font.SysFont(None, 100)
+        pygame.display.set_caption("Pong")
 
     def draw(self):
         self.WIN.fill(vars["BLACK"])  

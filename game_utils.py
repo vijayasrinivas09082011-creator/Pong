@@ -30,8 +30,28 @@ class StartScreen:
         self.w = WIDTH
         self.h = HEIGHT
         self.WIN = pygame.display.set_mode((self.w, self.h))
+        self.button_width = self.w//3
+        self.button_height = self.h//8
+        self.TITLE = self.font.render("PONG", 1, WHITE)
+        self.play_player = pygame.Rect(self.w//2 - self.button_width//2, self.h//2 - self.button_height//2, self.button_width, self.button_height)
+        self.play_bot = pygame.Rect(self.w//2 - self.button_width//2, self.play_player.bottomright[1] + self.button_height//2, self.button_width, self.button_height)
+
     def draw(self):
         self.WIN.fill(BLACK)
+        self.draw_buttons()
+        self.draw_title()
+        pygame.display.update()
+
+
+    def draw_buttons(self):
+        pygame.draw.rect(surface=self.WIN, rect=self.play_player, color=WHITE, border_radius=100)
+        pygame.draw.rect(surface=self.WIN, rect=self.play_bot, color=BLUE, border_radius=100)
+
+
+    def draw_title(self):
+        self.WIN.blit(self.TITLE,
+            (self.w//2 - self.button_width//2, self.play_player.bottomright[1] - self.button_height - self.TITLE.get_height())          
+        )
 
     def main_loop(self):
         while not self.isDone:
@@ -39,7 +59,8 @@ class StartScreen:
                 if event.type == pygame.QUIT:
                     self.isDone = True
                     break
+                self.draw()
 
-
-g = StartScreen()
-g.main_loop()
+if __name__ == "__main__":
+    g = StartScreen()
+    g.main_loop()
