@@ -27,6 +27,7 @@ class Ball:
         self.y = vars["HEIGHT"]//2
         self._x_speed = random.choice([-self.vel, self.vel])
         self._y_speed = random.choice([-self.vel, self.vel])
+        pygame.time.delay(125)
 
     @property
     def r(self):

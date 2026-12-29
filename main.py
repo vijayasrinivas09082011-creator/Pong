@@ -82,8 +82,8 @@ class Pong:
             self.p2.move(self.ball)
         else:
             self.p2.move(keys,up_key=pygame.K_UP, down_key=pygame.K_DOWN)
-        self.p1.hit(self.ball)
-        self.p2.hit(self.ball)
+        self.p1.handle_ball_paddle_collision(self.ball)
+        self.p2.handle_ball_paddle_collision(self.ball)
 
     def handle_out_of_bounds(self):
         if self.ball.hitbox.centerx < vars["WIDTH"]//2:# player 1

@@ -26,8 +26,8 @@ class Player:
         if keys[down_key]:
             self.y += self.vel
 
-    def hit(self, ball : Ball):
-        didCollide = self.hitbox.colliderect(ball.hitbox)
+    def handle_ball_paddle_collision(self, ball : Ball):
+        didCollide = self.didHit(ball)
         if didCollide:
             if self.x < vars["WIDTH"]//2: # paddle 1
                 ball.x = self.hitbox.centerx + vars["P_WIDTH"]/2 + ball.r
@@ -40,6 +40,17 @@ class Player:
                 ball.x_speed = min(ball.x_speed + 0.5, ball.max_speed)
             ball.move()
             self.position_based_y_speed(ball)
+
+    def didHit(self, ball: Ball) -> bool:
+        bx, by = ball.loc
+        closest_x = max(self.hitbox.left, min(bx, self.hitbox.right))
+        closest_y = max(self.hitbox.top, min(by, self.hitbox.bottom))
+
+        dx = bx - closest_x
+        dy = by - closest_y
+        return (dx * dx + dy * dy) <= (ball.r * ball.r)
+
+
 
     def position_based_y_speed(self, ball):
         distanceFromCenter = abs(ball.y - self.hitbox.centery)
