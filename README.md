@@ -1,6 +1,6 @@
 # Pong
 ## This was built in pygame, you can play somebody else or a bot
-![Game Screenshot](gameplay.png)
+![Game Screenshot](gameplay)
 
 [web demo](https://vijayasrinivas09082011-creator.github.io/Pong/)
 After the game is over you will need to reload the tab to play again
@@ -62,3 +62,4 @@ Pong/
 You don't need README.md or gameplay.png
 7. run `python main.py`
 8. Have fun playing
+Or just play the web demo
