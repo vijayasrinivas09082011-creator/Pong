@@ -62,4 +62,4 @@ Pong/
 You don't need README.md, gameplay.png, or build
 7. run `python main.py`
 8. Have fun playing
-Or just play the web demo
+### Or just play the web demo
