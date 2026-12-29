@@ -30,9 +30,9 @@ class Player:
         didCollide = self.didHit(ball)
         if didCollide:
             if self.x < vars["WIDTH"]//2: # paddle 1
-                ball.x = self.hitbox.centerx + vars["P_WIDTH"]/2 + ball.r
+                ball.x = self.hitbox.right + ball.r
             else: # paddle 2
-                ball.x = self.hitbox.centerx - vars["P_WIDTH"]/2 - ball.r
+                ball.x = self.hitbox.left - ball.r
             ball.x_speed *= -1
             if ball.x_speed < 0:
                 ball.x_speed = max(ball.x_speed - 0.5, -ball.max_speed)
@@ -41,6 +41,7 @@ class Player:
             ball.move()
             self.position_based_y_speed(ball)
 
+    #ai
     def didHit(self, ball: Ball) -> bool:
         bx, by = ball.loc
         closest_x = max(self.hitbox.left, min(bx, self.hitbox.right))
@@ -61,10 +62,10 @@ class Player:
             ball.y_speed = min(ball.y_speed, ball.max_speed )
         
     @staticmethod
-    def get_lower_lives(p1 : Player, p2 : Player): # only used when one player has 0, so you don't need to check
-        if p1.lives > p2.lives: # player 2 wins
+    def get_lower_lives(p1, p2): # only used when one player has 0, so you don't need to check
+        if p1.lives > p2.lives: # player 1 wins
             return p1.title, p2.title
-        else: # player 1 wins
+        else: # player 2 wins
             return p2.title, p1.title
 
 

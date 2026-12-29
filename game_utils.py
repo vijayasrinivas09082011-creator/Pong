@@ -1,6 +1,6 @@
 import pygame
 pygame.font.init()
-
+import asyncio
 
 WIDTH = 1280
 HEIGHT = 720
@@ -53,15 +53,14 @@ class StartScreen:
     def __init__(self):
         self.isDone = False
         self.choice = 0 # 1 = player v player, 2 = player v bot
-        self.font = pygame.sysfont.Font(None, 200)
-        self.small_font = pygame.sysfont.Font(None, 100)
+        self.font = pygame.font.Font(None, 200)
+        self.small_font = pygame.font.Font(None, 100)
         self.w = WIDTH
         self.h = HEIGHT
         self.WIN = pygame.display.set_mode((self.w, self.h))
         self.button_width = self.w//3
         self.button_height = self.h//8
         self.TITLE = self.font.render("PONG", 1, WHITE)
-        self.play_player = pygame.Rect(self.w//2 - self.button_width//2, self.h//2 - self.button_height//2, self.button_width, self.button_height)
         self.play_player = Button(self.w//2 - self.button_width//2, self.h//2 - self.button_height//2, self.button_width, self.button_height, PLAY_PLAYER)
         self.play_bot = Button(self.w//2 - self.button_width//2, self.play_player.rect.bottomright[1] + self.button_height//2, self.button_width, self.button_height, PLAY_BOT)
         self.how_to_play_button = Button(self.w - 110, 10, 100, 100, HOW_TO_PLAY_BUTTON)
@@ -93,30 +92,21 @@ class StartScreen:
             (self.w//2 - self.button_width//2, self.play_player.rect.bottomright[1] - self.button_height - self.TITLE.get_height())          
         )
 
-    def handle_event(self, event):
+    async def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self.how_to_play_button.rect.collidepoint(event.pos):
                 self.is_showing_help_screen = not self.is_showing_help_screen
-                self.how_to_play_button.animate(self.WIN)
+                await self.how_to_play_button.animate(self.WIN)
             elif self.play_player.rect.collidepoint(event.pos):
                 self.choice = 1
                 self.draw(self.play_player)
-                self.play_player.animate(self.WIN)
+                await self.play_player.animate(self.WIN)
                 self.isDone = True
             elif self.play_bot.rect.collidepoint(event.pos):
                 self.draw(self.play_bot)
-                self.play_bot.animate(self.WIN)
+                await self.play_bot.animate(self.WIN)
                 self.choice = 2
                 self.isDone = True
-
-    def main_loop(self):
-        while not self.isDone:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    self.isDone = True
-                    break
-                self.self_handle_event(event)
-                self.draw()
 
 class Button:
     def __init__(self, x, y, width, height, image):
@@ -130,21 +120,16 @@ class Button:
     def draw(self, win):
         win.blit(self.image, self.rect)
 
-    def animate(self, win):
+    async def animate(self, win):
         offset_x = (self.width - (self.width * self.scale_factor))/2
         offset_y = (self.height - (self.height * self.scale_factor))/2
         win.blit(
-            pygame.transform.scale(self.image, (self.width * self.scale_factor, self.height * self.scale_factor)),
+            pygame.transform.scale(self.image, (int(self.width * self.scale_factor), int(self.height * self.scale_factor))),
             pygame.Rect(self.x + offset_x, self.y + offset_y, self.width * self.scale_factor, self.height * self.scale_factor)
         )
         pygame.display.update()
-        pygame.time.delay(250)
+        await asyncio.sleep(250/1000)
         self.draw(win)
         pygame.display.update()
-        pygame.time.delay(250)
+        await asyncio.sleep(250/1000)
 
-
-
-if __name__ == "__main__":
-    g = StartScreen()
-    g.main_loop()

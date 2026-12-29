@@ -13,10 +13,10 @@ class Pong:
         self.WIN =  pygame.display.set_mode((vars["WIDTH"], vars["HEIGHT"]))
         self.run = True
         self.CLOCK = pygame.time.Clock()
+        self.font = pygame.font.Font(None, 100)
         self.ball = Ball(vars["WIDTH"]//2, vars["HEIGHT"]//2)
-        self.p1 = Player(vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
-        self.p2 = Player(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
-        self.font = pygame.font.SysFont(None, 100)
+        self.p1 = None
+        self.p2 = None
         self.pause_button = Button(vars["WIDTH"]//2 - 50, 10, 100, 100, vars["PAUSE_BUTTON"])
         self.play_button = Button (vars["WIDTH"]//2 - 50, 10, 100, 100, vars["PLAY_BUTTON"])
         self.is_paused = False
@@ -49,8 +49,9 @@ class Pong:
             vars["HEIGHT"]//2 - 250)
         )
 
-    def start_countdown(self,):
+    async def start_countdown(self,):
         for phrase in ("3","2", "1", "Start"):
+            if not self.run : return
             self.draw()
             text = self.font.render(phrase, 1,"WHITE")
             self.WIN.blit(
@@ -59,7 +60,7 @@ class Pong:
                  vars["HEIGHT"]//2 - text.get_height()//2 - self.ball.r * 3)
             )
             pygame.display.update()
-            pygame.time.delay(500)
+            await asyncio.sleep(500/1000)
 
     def draw_life_count(self):
         p1Text = self.font.render(f"{self.p1.lives}", 1, vars["BLUE"])
@@ -71,10 +72,10 @@ class Pong:
         )
 
 
-    def check_movement(self):
+    async def check_movement(self):
         self.ball.move()
         if self.ball.is_out_of_bounds:
-            self.handle_out_of_bounds()
+            await self.handle_out_of_bounds()
             self.ball.is_out_of_bounds = False
         keys = pygame.key.get_pressed()
         self.p1.move(keys, up_key=pygame.K_w, down_key=pygame.K_s)
@@ -85,23 +86,22 @@ class Pong:
         self.p1.handle_ball_paddle_collision(self.ball)
         self.p2.handle_ball_paddle_collision(self.ball)
 
-    def handle_out_of_bounds(self):
+    async def handle_out_of_bounds(self):
         if self.ball.hitbox.centerx < vars["WIDTH"]//2:# player 1
             self.p1.lives -= 1
-            self.ball.reset_ball()
         else: # player 2
             self.p2.lives -= 1
-            self.ball.reset_ball()
-        self.check_loser()
+        await self.ball.reset_ball()
+        await self.check_loser()
 
-    def check_loser(self):
+    async def check_loser(self):
         if self.p1.lives == 0 or self.p2.lives == 0:
             winner,loser = Player.get_lower_lives(self.p1, self.p2)
-            self.lose_screen(winner, loser)
+            await self.lose_screen(winner, loser)
             self.run = False
 
 
-    def lose_screen(self, winner, loser):
+    async def lose_screen(self, winner, loser):
         self.draw()
         text = self.font.render(f"{winner} won, {loser} lost", 1, vars["BLUE"])
         print(f"{winner} won, {loser} lost")
@@ -111,21 +111,24 @@ class Pong:
                 )
             )
         pygame.display.update()
-        pygame.time.delay(3000)
+        await asyncio.sleep(3000/1000)
         
     async def run_game(self):
         while self.run and not self.start_screen.isDone:
+            self.start_screen.draw()
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.run = False
                     break
-                self.start_screen.draw(self.WIN)
-                self.start_screen.handle_event(event)
+                await self.start_screen.handle_event(event)
+            await asyncio.sleep(0)
 
+        self.p1 = Player(vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
         if self.start_screen.choice == 2:
             self.p2 = Bot(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
-
-        self.start_countdown()
+        else:
+            self.p2 = Player(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
+        await self.start_countdown()
         while self.run and self.start_screen.isDone:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -135,7 +138,7 @@ class Pong:
                     self.is_paused = not self.is_paused
             if self.run:
                 if not self.is_paused:
-                    self.check_movement()
+                    await self.check_movement()
                 self.draw()
                 self.CLOCK.tick(60)
                 await asyncio.sleep(0)
