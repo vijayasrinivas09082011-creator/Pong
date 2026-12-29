@@ -1,7 +1,7 @@
 import pygame
 from ball import Ball
 from paddle import Player
-from game_utils import vars
+from game_utils import vars, StartScreen, Button
 from bot import Bot
 import asyncio
 pygame.font.init()
@@ -17,15 +17,49 @@ class Pong:
         self.p1 = Player(vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
         self.p2 = Player(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
         self.font = pygame.font.SysFont(None, 100)
+        self.pause_button = Button(vars["WIDTH"]//2 - 50, 10, 100, 100, vars["PAUSE_BUTTON"])
+        self.play_button = Button (vars["WIDTH"]//2 - 50, 10, 100, 100, vars["PLAY_BUTTON"])
+        self.is_paused = False
+        self.is_paused_dict = {
+            False : self.pause_button,
+            True : self.play_button,
+        }
+        self.start_screen = StartScreen()
         pygame.display.set_caption("Pong")
 
     def draw(self):
-        self.WIN.fill(vars["BLACK"])  
-        self.ball.draw(self.WIN)
-        self.p1.draw(self.WIN)
-        self.p2.draw(self.WIN)
-        self.draw_life_count()
+        if self.is_paused:
+            self.draw_help_screen()
+        else:
+            self.WIN.fill(vars["BLACK"])  
+            self.ball.draw(self.WIN)
+            self.p1.draw(self.WIN)
+            self.p2.draw(self.WIN)
+            self.draw_life_count()
+        self.draw_pause_play_button()
         pygame.display.update()
+
+    def draw_pause_play_button(self):
+        self.is_paused_dict[self.is_paused].draw(self.WIN)
+
+    def draw_help_screen(self):
+        self.WIN.blit(
+            vars["HELP_SCREEN"],
+            (vars["WIDTH"]//2 - 250,
+            vars["HEIGHT"]//2 - 250)
+        )
+
+    def start_countdown(self,):
+        for phrase in ("1","2", "3", "Start"):
+            self.draw()
+            text = self.font.render(phrase, 1,"WHITE")
+            self.WIN.blit(
+                text,
+                (vars["WIDTH"]//2 - text.get_width()//2,
+                 vars["HEIGHT"]//2 - text.get_height()//2 - self.ball.r * 3)
+            )
+            pygame.display.update()
+            pygame.time.delay(500)
 
     def draw_life_count(self):
         p1Text = self.font.render(f"{self.p1.lives}", 1, vars["BLUE"])
@@ -68,6 +102,7 @@ class Pong:
 
 
     def lose_screen(self, winner, loser):
+        self.draw()
         text = self.font.render(f"{winner} won, {loser} lost", 1, vars["BLUE"])
         print(f"{winner} won, {loser} lost")
         self.WIN.blit(text,
@@ -79,13 +114,28 @@ class Pong:
         pygame.time.delay(3000)
         
     async def run_game(self):
-        while self.run:
+        while self.run and not self.start_screen.isDone:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.run = False
                     break
+                self.start_screen.draw(self.WIN)
+                self.start_screen.handle_event(event)
+
+        if self.start_screen.choice == 2:
+            self.p2 = Bot(vars["WIDTH"] - 2 * vars["P_WIDTH"], vars["HEIGHT"]//2 - vars["P_HEIGHT"]//2)
+
+        self.start_countdown()
+        while self.run and self.start_screen.isDone:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self.run = False
+                    break
+                if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.is_paused_dict[self.is_paused].rect.collidepoint(event.pos):
+                    self.is_paused = not self.is_paused
             if self.run:
-                self.check_movement()
+                if not self.is_paused:
+                    self.check_movement()
                 self.draw()
                 self.CLOCK.tick(60)
                 await asyncio.sleep(0)

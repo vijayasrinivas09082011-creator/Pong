@@ -9,7 +9,7 @@ WHITE = (255, 255, 255)
 P_WIDTH = 20
 P_HEIGHT = HEIGHT//4
 BLUE = "#2277CC"
-LIVES = 1
+LIVES = 11
 PAUSE_BUTTON = pygame.transform.scale(
     pygame.image.load("sprites/pause.png"),
     (100,100)
@@ -93,7 +93,7 @@ class StartScreen:
             (self.w//2 - self.button_width//2, self.play_player.rect.bottomright[1] - self.button_height - self.TITLE.get_height())          
         )
 
-    def self_handle_event(self, event):
+    def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self.how_to_play_button.rect.collidepoint(event.pos):
                 self.is_showing_help_screen = not self.is_showing_help_screen
