@@ -29,9 +29,7 @@ self.p2.move(keys,up_key=pygame.K_UP, down_key=pygame.K_DOWN)
         else:
             self.p1.move(keys, up_key=pygame.K_w, down_key=pygame.K_s)
 ```
-This makes it so when you play a bot, the bot will be the one on the left
-## If you want to make the bot harder
-go to this line in bot.py `chance = random.random() > 0.7` and increase the decimal(don't make it 1)
+
 
 # Disclaimer
 Making the collision was hard so it might be buggy
