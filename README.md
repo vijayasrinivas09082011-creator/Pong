@@ -2,7 +2,7 @@
 This was built in pygame, you can play somebody else or a bot
 ![Game Screenshot](gameplay)
 
-[web demo](https://vijayasrinivas09082011-creator.github.io/Pong/)
+[web demo](https://vijayasrinivas09082011-creator.github.io/Pong/)(It is a bit slow)
 After the game is over you will need to reload the tab to play again
 
 
@@ -32,7 +32,8 @@ self.p2.move(keys,up_key=pygame.K_UP, down_key=pygame.K_DOWN)
 
 
 # Disclaimer
-Making the collision was hard so it might be buggy
+- Making the collision was hard so it might be buggy
+- The bot might also be a bit buggy
 
 # Development
 1. Make sure python is installed from the website(python.org)
@@ -57,7 +58,7 @@ Pong/
 │   ├── play_player.png
 │   ├── question.png
 ``` 
-You don't need README.md, gameplay.png, or build
+You don't need README.md or gameplay
 7. run `python main.py`
 8. Have fun playing
 ### Or just play the web demo
