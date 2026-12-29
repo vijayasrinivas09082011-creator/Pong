@@ -19,7 +19,7 @@ PLAY_BUTTON = pygame.transform.scale(
     (100,100)
 )
 HELP_SCREEN = pygame.transform.scale(
-    pygame.image.load("sprites/how_to_play.png"),
+    pygame.image.load("sprites/How_To_Play.png"),
     (500,500)
 )
 HOW_TO_PLAY_BUTTON = pygame.transform.scale(
